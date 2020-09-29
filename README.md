@@ -113,6 +113,47 @@ Other parameters can be configured via docker environment variables:
 
 Database DSN should be in the form: `type://user:password@host:port/dbname`. It only supports `mysql` and `postgresql`. `dbname` can be `all` to backup all databases of that host/connexion.
 
+**Note**: Bitwarden will send you a `New Device Logged In From Linux` email every time you launch that container.
+
+## Restoring data
+
+### Using the extract tool
+
+Your backups are composed of *archives* or *versions* of your data. Use this tool to list and extract them with ease.
+
+```sh
+docker run \
+	-v /data/temp:/restore:rw \
+	-e BITWARDEN_EMAIL=<bitwarden-readonly-email> \
+	-e BITWARDEN_PASSWORD=<bitwarden-readonly-password> \
+	kiwix/borg-backup restore --name <repo-name> --list
+```
+
+This will list all the available archives. Note the name of the one you'll want to extract.
+
+```sh
+docker run \
+	-v /data/temp:/restore:rw \
+	-e BITWARDEN_EMAIL=<bitwarden-readonly-email> \
+	-e BITWARDEN_PASSWORD=<bitwarden-readonly-password> \
+	kiwix/borg-backup restore --name <repo-name> --extract "<archive-name>"
+```
+
+This will extract the content of the archive into `/restore` (which you should have mounted accordingly on the host).
+
+`--extract` accepts a special value of `latest` that gets the lasted archive from the list.
+
+### Manually
+
+As your backup as just regular borg backups, you can follow [these docs](https://docs.borgbase.com/restore/) to restore your data manually.
+
+Restoring requires your SSH keypair stored in bitwarden. In your bitwarden vault, you'll find one item for each of your *repo*. In this item, you'll find:
+
+- `username`: that's your SSH public key. Save it as `~/.ssh/<myrepo>.pub`
+- `password`: that's your SSH private key. Save it as `~/.ssh/<myrepo>`
+- `BORGBASE_TOKEN`: that's your borgbase token. You don't need it for restoring.
+
+You can now list, retrieve and extract any borg archive using regular tools.
 
 ## FAQ
 
