@@ -108,8 +108,8 @@ Other parameters can be configured via docker environment variables:
   - `KEEP_WEEKLY`: keep last archive of this many latest weeks (default: `4`)
   - `KEEP_MONTHLY`: keep last archive of this many latest months (default: `12`)
   - `KEEP_YEARLY`: keep last archive of this many latest years (default: `1`)
-- Database backup:
-  - `DATABASE`: DSN of the database to backup.
+- Databases backup:
+  - `DATABASES`: DSNs of the database to backup.
 
 Database DSN should be in the form: `type://user:password@host:port/dbname`. It only supports `mysql` and `postgresql`. `dbname` can be `all` to backup all databases of that host/connexion.
 
@@ -170,14 +170,14 @@ docker run \
 
 ### Can I backup both a database and files at the same time?
 
-Yes, if you specify `DATABASE` env, it's added on top of the mounted volume.
+Yes, if you specify `DATABASES` env, it's added on top of the mounted volume.
 
 ### Can I backup several databases at the same time?
 
-Yes, beside the `all` trick mentionned above, if you need to backup a list of databases or databases on different hosts or of different kinds, just concatenate the DSNs into the `DATABASE` env, separating them with `|||`.
+Yes, beside the `all` trick mentionned above, if you need to backup a list of databases or databases on different hosts or of different kinds, just concatenate the DSNs into the `DATABASES` env, separating them with `|||`.
 
 ```
--e DATABASE="mysql://root:root@db:3306/all|||mysql://user:pass@prod:3306/clients"
+-e DATABASES="mysql://root:root@db:3306/all|||mysql://user:pass@prod:3306/clients"
 ```
 
 ### Can I replace BorgBase with another host?
