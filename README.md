@@ -98,7 +98,7 @@ docker run -v <some-folder>:/storage:ro \
 ```
 
 - `<repo-name>` is the *repo* name configured in the setup step.
-- `<period>` is the interval to launch backup on: units are `m` for minutes, `h` for hours, `d` for days `w` for weeks and `M` for months.
+- `<period>` is the interval to launch backup on: units are `m` for minutes, `h` for hours, `d` for days, `M` for months. The number of imnute must be between 1 and 30, the number of hour between 1 and 12. the number of day between 1 and 14, and the number of month between 1 and 6.
 
 Other parameters can be configured via docker environment variables:
 
