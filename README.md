@@ -82,6 +82,9 @@ This tool is **interactive** and will ask for your bitwarden master password and
 docker run kiwix/borg-backup setup-new-repo \
 	--name <repo-name> \
 	--bitwarden <bitwarden-master-email>
+        --alert-days Periodicity of Borgbase e-mail alert in day(s) (default : 1d)
+        --quota Quota in Mo (default : 2048, 0 : no quota)
+        --region Server region (eu or us) (default : eu)
 ```
 
 That's it. You should now have a *repo* ready to receive backups.
